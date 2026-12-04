@@ -6,8 +6,9 @@
 }:
 {
   wrappers.niri = {
-    basePackage = pkgs.niri;
-    env.NIRI_CONFIG.value = pkgs.writeTextFile {
+    imports = [ pkgs.wrapWith.modules.default ];
+    package = pkgs.niri;
+    wrappers.niri.runtimeEnvs.NIRI_CONFIG.value = pkgs.writeTextFile {
       name = "niri.kdl";
       checkPhase = "${lib.getExe pkgs.niri} validate --config=$out";
       text = ''

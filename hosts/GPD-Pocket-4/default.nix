@@ -22,7 +22,6 @@
         '';
       };
     };
-    initrd.systemd.enable = true;
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     kernelParams = [
       "amdgpu.dpm=0"

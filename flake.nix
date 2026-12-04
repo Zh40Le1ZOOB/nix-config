@@ -6,7 +6,7 @@
       url = "github:nix-community/nix-on-droid";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    wrapper-manager.url = "github:Zh40Le1ZOOB/wrapper-manager/master";
+    wrapperpkgs.url = "path:/home/Zh40Le1ZOOB/wrapperpkgs";
     catppuccin.url = "github:catppuccin/nix";
     omp-nix.url = "github:yuxqiu/omp-nix";
   };
@@ -17,7 +17,7 @@
       nixpkgs,
       nixos-wsl,
       nix-on-droid,
-      wrapper-manager,
+      wrapperpkgs,
       catppuccin,
       omp-nix,
       ...
@@ -25,7 +25,7 @@
     let
       overlays = import ./overlays {
         inherit (nixpkgs) lib;
-        inherit wrapper-manager catppuccin;
+        inherit wrapperpkgs catppuccin;
       };
     in
     {

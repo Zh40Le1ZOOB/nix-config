@@ -4,20 +4,26 @@
   pkgs,
   ...
 }:
+let
+  batConfig = pkgs.runCommand "bat-config" { } ''
+    mkdir -p $out/themes/
+    cp ${pkgs.catppuccin.bat}/Catppuccin\ Mocha.tmTheme $out/themes/
+  '';
+  batWithThemes = pkgs.wrapWith {
+    package = pkgs.bat;
+    wrappers.bat.runtimeEnvs.BAT_CONFIG_DIR.value = batConfig;
+  };
+in
 {
   wrappers.bat = {
-    basePackage = pkgs.mkWrapper {
-      basePackage = pkgs.bat;
-      envVars.BAT_CONFIG_DIR.value = pkgs.runCommand "bat-config" { } ''
-        mkdir -p $out/themes/
-        cp ${pkgs.catppuccin.bat}/Catppuccin\ Mocha.tmTheme $out/themes/
-      '';
-    };
-    env = {
+    imports = [ pkgs.wrapWith.modules.default ];
+    package = pkgs.bat;
+    wrappers.bat.runtimeEnvs = {
+      BAT_CONFIG_DIR.value = batConfig;
       BAT_THEME.value = "Catppuccin Mocha";
       XDG_CACHE_HOME.value = pkgs.runCommand "bat-cache" { } ''
         mkdir -p $out/bat/
-        ${lib.getExe config.wrappers.bat.basePackage} cache -b --target $out/bat/
+        ${lib.getExe batWithThemes} cache -b --target $out/bat/
       '';
     };
   };

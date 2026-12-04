@@ -1,8 +1,9 @@
 { lib, pkgs, ... }:
 {
   wrappers.kitty-wallpaper = {
-    basePackage = pkgs.kitty;
-    prependFlags = [
+    imports = [ pkgs.wrapWith.modules.default ];
+    package = pkgs.kitty;
+    wrappers.kitty.prependFlags = [
       "+kitten"
       "panel"
       "--edge=background"

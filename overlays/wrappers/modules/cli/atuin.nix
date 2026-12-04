@@ -1,8 +1,9 @@
 { pkgs, ... }:
 {
   wrappers.atuin = {
-    basePackage = pkgs.atuin;
-    env.XDG_CONFIG_HOME.value = pkgs.runCommand "atuin-config" { } ''
+    imports = [ pkgs.wrapWith.modules.default ];
+    package = pkgs.atuin;
+    wrappers.atuin.runtimeEnvs.XDG_CONFIG_HOME.value = pkgs.runCommand "atuin-config" { } ''
       mkdir -p $out/atuin/themes/
       cp ${pkgs.catppuccin.atuin}/mocha/catppuccin-mocha-blue.toml $out/atuin/themes/
       cat << EOF > $out/atuin/config.toml

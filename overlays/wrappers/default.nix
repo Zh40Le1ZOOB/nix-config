@@ -1,14 +1,9 @@
-{ wrapper-manager, catppuccin }:
+{ catppuccin }:
 final: _: {
   wrappers =
-    (wrapper-manager.lib {
+    (final.evalWrappers {
       pkgs = final.extend (
-        final: prev:
-        prev.lib.packagesFromDirectoryRecursive {
-          inherit (final) callPackage;
-          directory = ./pkgs;
-        }
-        // {
+        final: _: {
           catppuccin = catppuccin.packages.${final.stdenv.hostPlatform.system};
         }
       );

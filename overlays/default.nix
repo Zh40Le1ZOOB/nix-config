@@ -1,10 +1,13 @@
 {
   lib,
-  wrapper-manager,
+  wrapperpkgs,
   catppuccin,
 }:
 lib.composeManyExtensions (
-  [ (import ./wrappers { inherit wrapper-manager catppuccin; }) ]
+  [
+    wrapperpkgs.overlays.default
+    (import ./wrappers { inherit catppuccin; })
+  ]
   ++ map (item: import item) [
     ./fish-plugins.nix
     ./grub.nix
