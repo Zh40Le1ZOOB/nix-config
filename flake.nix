@@ -6,7 +6,7 @@
       url = "github:nix-community/nix-on-droid";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    wrapperpkgs.url = "path:/home/Zh40Le1ZOOB/wrapperpkgs";
+    wrapperpkgs.url = "github:Zh40Le1ZOOB/wrapperpkgs";
     catppuccin.url = "github:catppuccin/nix";
     omp-nix.url = "github:yuxqiu/omp-nix";
   };
