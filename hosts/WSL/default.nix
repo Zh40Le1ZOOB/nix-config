@@ -8,6 +8,7 @@
   wsl = {
     enable = true;
     defaultUser = "Zh40Le1ZOOB";
+    interop.register = true;
   };
 
   networking.hostName = "WSL";
